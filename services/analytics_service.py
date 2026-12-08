@@ -120,3 +120,31 @@ class AnalyticsService:
             {"month": month, "cost": round(cost, 2)}
             for month, cost in sorted(costs.items())
         ]
+
+    def get_equipment_report(self, equipment_id: int) -> dict[str, object]:
+        """Собрать отчёт по одной машине и её истории обслуживания."""
+
+        equipment = self.equipment_repository.get_by_id(equipment_id)
+        if equipment is None:
+            raise ValueError("Техника не найдена.")
+
+        records = self.maintenance_repository.get_for_equipment(equipment_id)
+        return {
+            "equipmentId": equipment.id,
+            "name": equipment.name,
+            "inventoryNumber": equipment.inventory_number,
+            "maintenanceCount": len(records),
+            "totalCost": round(sum(record.cost for record in records), 2),
+            "lastMaintenanceDate": records[0].service_date if records else "",
+            "history": [
+                {
+                    "id": record.id,
+                    "serviceDate": record.service_date,
+                    "serviceType": record.service_type,
+                    "hoursAtService": record.hours_at_service,
+                    "cost": record.cost,
+                    "description": record.description,
+                }
+                for record in records
+            ],
+        }
