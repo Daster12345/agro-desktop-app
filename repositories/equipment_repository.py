@@ -76,18 +76,22 @@ class EquipmentRepository:
         return Equipment.from_mapping(row) if row is not None else None
 
     def get_all(
-        self,
-        search: str = "",
-        category: str | None = None,
-        status: str | None = None,
-        active_only: bool = True,
+            self,
+            search: str = "",
+            category: str | None = None,
+            status: str | None = None,
+            active_only: bool = True,
+            active_filter: bool | None = None,
     ) -> list[Equipment]:
         """Получить список техники с необязательными фильтрами."""
 
         query = "SELECT * FROM equipment WHERE 1 = 1"
         parameters: list[object] = []
 
-        if active_only:
+        if active_filter is not None:
+            query += " AND active = ?"
+            parameters.append(int(active_filter))
+        elif active_only:
             query += " AND active = 1"
 
         if search.strip():

@@ -67,7 +67,7 @@ class EquipmentModel(QAbstractListModel):
         super().__init__(parent)
         self.service = service
         self._items: list[Equipment] = []
-        self._filters = ("", None, None, False)
+        self._filters = ("", None, None, False, None)
         self.reload()
 
     def roleNames(self) -> dict[int, QByteArray]:
@@ -102,20 +102,22 @@ class EquipmentModel(QAbstractListModel):
         return 0 if attribute == "id" and value is None else value
 
     def reload(
-        self,
-        search: str = "",
-        category: str | None = None,
-        status: str | None = None,
-        active_only: bool = False,
+            self,
+            search: str = "",
+            category: str | None = None,
+            status: str | None = None,
+            active_only: bool = False,
+            active_filter: bool | None = None,
     ) -> None:
         """Заново получить список техники из сервиса."""
 
-        self._filters = (search, category, status, active_only)
+        self._filters = (search, category, status, active_only, active_filter)
         items = self.service.get_all(
             search=search,
             category=category,
             status=status,
             active_only=active_only,
+            active_filter=active_filter,
         )
 
         self.beginResetModel()
