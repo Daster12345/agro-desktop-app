@@ -27,7 +27,8 @@ ApplicationWindow {
         "Обзор",
         "Техника",
         "Техническое обслуживание",
-        "Аналитика"
+        "Аналитика",
+        "Отчёт по машине"
     ]
 
     RowLayout {
@@ -143,6 +144,27 @@ ApplicationWindow {
                     }
                 }
 
+                                Button {
+                    text: "Отчёт по машине"
+                    Layout.fillWidth: true
+                    Layout.preferredHeight: 46
+                    onClicked: stack.currentIndex = 4
+                    background: Rectangle {
+                        radius: 7
+                        color: stack.currentIndex === 4
+                               ? "#2f855a"
+                               : (parent.hovered ? "#24543c" : "transparent")
+                    }
+                    contentItem: Text {
+                        text: parent.text
+                        color: "white"
+                        font.pixelSize: 15
+                        font.bold: stack.currentIndex === 4
+                        verticalAlignment: Text.AlignVCenter
+                        leftPadding: 12
+                    }
+                }
+
                 Item {
                     Layout.fillHeight: true
                 }
@@ -222,6 +244,11 @@ ApplicationWindow {
                     id: analyticsPage
                     controller: appController
                 }
+
+                EquipmentReportPage {
+                    id: equipmentReportPage
+                    controller: appController
+                }
             }
         }
     }
@@ -259,6 +286,7 @@ ApplicationWindow {
         function onDataChanged() {
             dashboardPage.refresh()
             analyticsPage.refresh()
+            equipmentReportPage.refresh()
         }
     }
 
