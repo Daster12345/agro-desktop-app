@@ -1,4 +1,5 @@
 """Контроллер, связывающий QML с сервисами приложения."""
+import sqlite3
 
 from pathlib import Path
 
@@ -13,6 +14,7 @@ from services.analytics_service import AnalyticsService
 from services.equipment_service import EquipmentService
 from services.export_service import ExportService
 from services.maintenance_service import MaintenanceService
+from services.demo_data_service import DemoDataService
 
 
 class ApplicationController(QObject):
@@ -29,6 +31,7 @@ class ApplicationController(QObject):
         export_service: ExportService,
         equipment_model: EquipmentModel,
         maintenance_model: MaintenanceModel,
+        demo_data_service: DemoDataService,
         parent: QObject | None = None,
     ):
         super().__init__(parent)
@@ -38,6 +41,7 @@ class ApplicationController(QObject):
         self.export_service = export_service
         self.equipment_model = equipment_model
         self.maintenance_model = maintenance_model
+        self.demo_data_service = demo_data_service
 
     # Имена публичных слотов совпадают с вызовами в QML.
     # Это надёжнее, чем переименование через name= в PySide6 6.12.
@@ -168,6 +172,32 @@ class ApplicationController(QObject):
             return True
         except ValueError as error:
             self.messageRequested.emit("Ошибка", str(error))
+            return False
+
+    @Slot(result=bool)
+    def loadDemoData(self) -> bool:
+        """Заполнить пустую базу демонстрационными данными."""
+
+        try:
+            count = self.demo_data_service.load_if_empty()
+
+            if count == 0:
+                self.messageRequested.emit(
+                    "Демоданные",
+                    "В базе уже есть техника. Данные не изменены.",
+                )
+                return False
+
+            self.equipment_model.refresh()
+            self.maintenance_model.refresh()
+            self.dataChanged.emit()
+            self.messageRequested.emit(
+                "Демоданные",
+                f"Добавлено машин: {count}.",
+            )
+            return True
+        except sqlite3.Error as error:
+            self.messageRequested.emit("Ошибка загрузки", str(error))
             return False
 
     @Slot(result="QVariantMap")
