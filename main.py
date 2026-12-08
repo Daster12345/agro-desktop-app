@@ -29,6 +29,7 @@ from services.analytics_service import AnalyticsService
 from services.equipment_service import EquipmentService
 from services.export_service import ExportService
 from services.maintenance_service import MaintenanceService
+from services.demo_data_service import DemoDataService
 
 
 def main() -> int:
@@ -39,6 +40,7 @@ def main() -> int:
     # База и репозитории.
     database = Database()
     database.initialize()
+    demo_data_service = DemoDataService(database)
     equipment_repository = EquipmentRepository(database)
     maintenance_repository = MaintenanceRepository(database)
 
@@ -73,6 +75,7 @@ def main() -> int:
         export_service,
         equipment_model,
         maintenance_model,
+        demo_data_service,
         app,
     )
 

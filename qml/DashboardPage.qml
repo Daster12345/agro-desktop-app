@@ -115,6 +115,11 @@ Item {
                 }
 
                 Button {
+                    text: "Загрузить демоданные"
+                    onClicked: page.controller.loadDemoData()
+                }
+
+                Button {
                     text: "Обновить"
                     onClicked: page.refresh()
                 }
