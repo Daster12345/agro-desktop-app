@@ -17,13 +17,14 @@ Item {
     property int pendingDeleteId: 0
 
     function applyFilters() {
-        if (!controller)
-            return
+    if (!controller)
+        return
 
-        controller.loadEquipment(
-            searchField.text,
-            categoryFilter.currentText,
-            statusFilter.currentText
+    controller.loadEquipment(
+        searchField.text,
+        categoryFilter.currentText,
+        statusFilter.currentText,
+        activeFilter.currentText
         )
     }
 
@@ -67,6 +68,27 @@ Item {
                 text: "Добавить технику"
                 highlighted: true
                 onClicked: equipmentForm.openForCreate()
+            }
+        }
+
+        RowLayout {
+            Layout.fillWidth: true
+            spacing: 10
+
+            Label {
+                text: "Активность:"
+                color: "#66756c"
+            }
+
+            ComboBox {
+                id: activeFilter
+                model: ["Все", "Активные", "Неактивные"]
+                Layout.preferredWidth: 180
+                onActivated: page.applyFilters()
+            }
+
+            Item {
+                Layout.fillWidth: true
             }
         }
 

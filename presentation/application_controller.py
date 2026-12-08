@@ -41,14 +41,27 @@ class ApplicationController(QObject):
 
     # Имена публичных слотов совпадают с вызовами в QML.
     # Это надёжнее, чем переименование через name= в PySide6 6.12.
-    @Slot(str, str, str)
-    def loadEquipment(self, search: str, category: str, status: str) -> None:
+    @Slot(str, str, str, str)
+    def loadEquipment(
+            self,
+            search: str,
+            category: str,
+            status: str,
+            activity: str,
+    ) -> None:
         """Применить поиск и фильтры к списку техники."""
+
+        active_filter = {
+            "Активные": True,
+            "Неактивные": False,
+        }.get(activity)
 
         self.equipment_model.reload(
             search=search,
             category=category,
             status=status,
+            active_only=False,
+            active_filter=active_filter,
         )
 
     @Slot(int)
