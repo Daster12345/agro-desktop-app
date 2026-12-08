@@ -25,7 +25,7 @@ Item {
             return
 
         // Для списков обслуживания нужна вся активная техника без фильтров.
-        controller.loadEquipment("", "Все", "Все")
+        controller.loadEquipment("", "Все", "Все", "Активные")
         controller.loadMaintenance(0)
         equipmentFilter.currentIndex = equipmentFilter.count > 0 ? 0 : -1
     }
