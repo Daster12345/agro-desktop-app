@@ -207,6 +207,31 @@ class ApplicationController(QObject):
         return self.analytics_service.get_dashboard()
 
     @Slot(result="QVariantList")
+    def reportEquipmentList(self) -> list[dict[str, object]]:
+        """Передать странице отчёта все машины, включая неактивные."""
+
+        return [
+            {
+                "id": item.id,
+                "label": (
+                    f"{item.name} ({item.inventory_number})"
+                    + (" [неактивна]" if not item.active else "")
+                ),
+            }
+            for item in self.equipment_service.get_all(active_only=False)
+        ]
+
+    @Slot(int, result="QVariantMap")
+    def equipmentReport(self, equipment_id: int) -> dict[str, object]:
+        """Передать QML отчёт по выбранной машине."""
+
+        try:
+            return self.analytics_service.get_equipment_report(equipment_id)
+        except ValueError as error:
+            self.messageRequested.emit("Ошибка отчёта", str(error))
+            return {}
+
+    @Slot(result="QVariantList")
     def serviceStatuses(self) -> list[dict[str, object]]:
         """Передать QML состояние сроков обслуживания."""
 
