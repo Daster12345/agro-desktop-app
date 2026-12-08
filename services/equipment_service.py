@@ -30,11 +30,12 @@ class EquipmentService:
         return self.repository.get_by_id(equipment_id)
 
     def get_all(
-        self,
-        search: str = "",
-        category: str | None = None,
-        status: str | None = None,
-        active_only: bool = True,
+            self,
+            search: str = "",
+            category: str | None = None,
+            status: str | None = None,
+            active_only: bool = True,
+            active_filter: bool | None = None,
     ) -> list[Equipment]:
         """Получить технику с учётом поиска и фильтров."""
 
@@ -48,6 +49,7 @@ class EquipmentService:
             category=category,
             status=status,
             active_only=active_only,
+            active_filter=active_filter,
         )
 
     def update(self, equipment: Equipment) -> Equipment:
