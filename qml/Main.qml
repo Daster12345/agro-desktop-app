@@ -28,7 +28,8 @@ ApplicationWindow {
         "Техника",
         "Техническое обслуживание",
         "Аналитика",
-        "Отчёт по машине"
+        "Отчёт по машине",
+        "ТО по машине"
     ]
 
     RowLayout {
@@ -165,6 +166,27 @@ ApplicationWindow {
                     }
                 }
 
+                Button {
+                    text: "ТО по машине"
+                    Layout.fillWidth: true
+                    Layout.preferredHeight: 46
+                    onClicked: stack.currentIndex = 5
+                    background: Rectangle {
+                        radius: 7
+                        color: stack.currentIndex === 5
+                            ? "#2f855a"
+                            : (parent.hovered ? "#24543c" : "transparent")
+                    }
+                    contentItem: Text {
+                        text: parent.text
+                        color: "white"
+                        font.pixelSize: 15
+                        font.bold: stack.currentIndex === 5
+                        verticalAlignment: Text.AlignVCenter
+                        leftPadding: 12
+                    }
+                }
+
                 Item {
                     Layout.fillHeight: true
                 }
@@ -249,6 +271,12 @@ ApplicationWindow {
                     id: equipmentReportPage
                     controller: appController
                 }
+
+                MachineMaintenancePage {
+                    id: machineMaintenancePage
+                    controller: appController
+                    serviceTypes: maintenanceTypes
+                }
             }
         }
     }
@@ -287,6 +315,7 @@ ApplicationWindow {
             dashboardPage.refresh()
             analyticsPage.refresh()
             equipmentReportPage.refresh()
+            machineMaintenancePage.refresh()
         }
     }
 
